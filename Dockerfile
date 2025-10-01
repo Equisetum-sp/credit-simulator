@@ -5,5 +5,5 @@ FROM eclipse-temurin:19-jre
 WORKDIR /app
 
 # Copy the JAR file from your local machine into the image
-COPY target/credit_simulator.jar credit_simulator.jar
-COPY file_inputs.txt file_inputs.txt
+COPY docker/credit_simulator.jar credit_simulator.jar
+COPY docker/file_inputs.txt file_inputs.txt
