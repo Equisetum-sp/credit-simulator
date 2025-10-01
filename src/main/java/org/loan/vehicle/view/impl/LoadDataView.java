@@ -16,8 +16,10 @@ public class LoadDataView extends ProcessView {
     @Override
     protected void showProcess() throws Exception {
         ControllerResponse response = controller.execute(Commands.LOAD);
-        System.out.println("Controller response: " + response.getOutput());
-        if (response.getStatusCode() == ControllerResponse.StatusCode.SUCCESS){
+
+        if (response.getStatusCode() == ControllerResponse.StatusCode.SUCCESS) {
+            showResponseError(response);
+        } else {
             inflateView(new CalculateView());
         }
     }

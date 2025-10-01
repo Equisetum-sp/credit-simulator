@@ -6,6 +6,7 @@ public enum ExceptionDict {
 
     INVALID_COMMAND_SYNTAX(new ControllerException("C-001", "Invalid command syntax")),
     INVALID_VALUE(new ControllerException("C-002", "Invalid input value")),
+    CALCULATION_ERROR(new ControllerException("C-101", "Unable to calculate loan")),
     WS_TIMEOUT(new ControllerException("C-501", "Request to web service timeout")),
     WS_GLOBAL_ERROR(new ControllerException("C-599", "Web service unavailable")),
     UNKNOWN_COMMAND(new ControllerException("C-900", "Unknown command")),
@@ -14,7 +15,7 @@ public enum ExceptionDict {
 
     public final BaseException e;
 
-    ExceptionDict(BaseException e){
+    ExceptionDict(BaseException e) {
         this.e = e;
     }
 }

@@ -1,16 +1,20 @@
 package org.loan.vehicle.controller.impl;
 
 import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.util.Commands;
+import org.loan.vehicle.exception.ExceptionDict;
 import org.loan.vehicle.model.ControllerResponse;
+import org.loan.vehicle.util.Commands;
+
+import static java.lang.String.format;
 
 public class CalculateDataController implements IController {
     private static IController INSTANCE = null;
 
-    private CalculateDataController() {}
+    private CalculateDataController() {
+    }
 
     public static IController getInstance() {
-        if (INSTANCE == null){
+        if (INSTANCE == null) {
             INSTANCE = new CalculateDataController();
         }
 
@@ -35,9 +39,65 @@ public class CalculateDataController implements IController {
     }
 
     private ControllerResponse calculateCurrentLoanData() {
-        if (sharedLoanData.isValid()){
-            //start calculation
+        if (!sharedLoanData.isValid()) {
+            return new ControllerResponse(ControllerResponse.StatusCode.ERROR, "Invalid loan data", ExceptionDict.CALCULATION_ERROR.e);
         }
-        return new ControllerResponse(ControllerResponse.StatusCode.SUCCESS, sharedLoanData.toString());
+
+        StringBuilder result = new StringBuilder();
+
+        result.append(format("==================================%n"));
+        result.append(format("---     CALCULATION RESULT     ---%n"));
+        result.append(format("==================================%n"));
+
+        result.append(format("Total loan        : %d%n", sharedLoanData.getLoanAmount()));
+        result.append(format("DP                : %d%n", sharedLoanData.getDp()));
+        result.append('\n');
+
+        double principalLoan = (double) sharedLoanData.getLoanAmount() - sharedLoanData.getDp();
+        double interest = sharedLoanData.getType().baseInterest;
+        double remainingLoan = getRemainingLoan(principalLoan, interest);
+
+        double totalPaidAmount = 0;
+
+        int tenor = sharedLoanData.getTenor();
+
+        for (int year = 1; year <= tenor; year++) {
+            result.append(format("------------ Year %d ------------%n", year));
+            result.append(format("Principal loan[%d]      : %.2f%n", year, principalLoan));
+            result.append(format("Interest Rate[%d]       : %.2f%n", year, interest));
+            result.append(format("Remaining loan[%d]      : %.2f%n", year, remainingLoan));
+            result.append('\n');
+
+            double monthlyInstallment = remainingLoan / ((12 * tenor) - (12 * (year - 1)));
+            double yearlyInstallment = 12 * monthlyInstallment;
+
+            result.append(format("Monthly installment[%d] : %.2f%n", year, monthlyInstallment));
+            result.append(format("Yearly installment[%d]  : %.2f%n", year, yearlyInstallment));
+            result.append('\n');
+
+            totalPaidAmount += yearlyInstallment;
+
+            //post calculations, skip if last loop
+            if (year != tenor) {
+                principalLoan = remainingLoan - yearlyInstallment;
+                interest += (year % 2 == 1) ? 0.1 : 0.5;
+                remainingLoan = getRemainingLoan(principalLoan, interest);
+            }
+        }
+
+        result.append(format("-------------------------------%n"));
+        result.append(format("Monthly average        : %.2f%n", totalPaidAmount / (12 * tenor)));
+        result.append(format("Total installments     : %.2f%n", totalPaidAmount));
+        result.append(format("Total paid amount      : %.2f%n", totalPaidAmount + sharedLoanData.getDp()));
+        result.append(format("-------------------------------%n"));
+
+        return new ControllerResponse(ControllerResponse.StatusCode.SUCCESS, result.toString());
+
     }
+
+    private static double getRemainingLoan(double principalLoan, double interest) {
+        return principalLoan * (100 + interest) / 100;
+    }
+
+
 }

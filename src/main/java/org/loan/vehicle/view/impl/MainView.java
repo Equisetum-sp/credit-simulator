@@ -2,7 +2,6 @@ package org.loan.vehicle.view.impl;
 
 import org.loan.vehicle.controller.IController;
 import org.loan.vehicle.controller.impl.InputDataController;
-import org.loan.vehicle.exception.BaseException;
 import org.loan.vehicle.exception.ExceptionDict;
 import org.loan.vehicle.model.ControllerResponse;
 import org.loan.vehicle.util.Commands;
@@ -43,12 +42,8 @@ public class MainView extends InputView {
         ControllerResponse response = controller.execute(rawInput);
 
         if (response.getStatusCode() == ControllerResponse.StatusCode.ERROR) {
-            BaseException exception = response.getException() != null ? response.getException() : ExceptionDict.CONTROLLER_GLOBAL_ERROR.e;
-
-            System.out.printf("Error (%s) occurred: %s%n", exception.getCode(), exception.getMessage());
-            System.out.printf("Message: %s%n", response.getOutput());
-        }
-        else {
+            showResponseError(response);
+        } else {
             System.out.println(response.getOutput());
         }
     }

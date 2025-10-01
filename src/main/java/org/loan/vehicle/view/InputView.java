@@ -1,7 +1,5 @@
 package org.loan.vehicle.view;
 
-import org.loan.vehicle.controller.IController;
-
 import java.util.Scanner;
 
 public abstract class InputView extends BaseView {

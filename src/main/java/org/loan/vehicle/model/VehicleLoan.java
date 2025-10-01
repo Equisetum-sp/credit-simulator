@@ -8,7 +8,8 @@ import java.time.Year;
 public class VehicleLoan {
     public enum Type {
         MOBIL("mobil", 8),
-        MOTOR("motor", 9);
+        MOTOR("motor", 9),
+        NULL("null", 0);
 
         public final String label;
         public final int baseInterest;
@@ -21,7 +22,8 @@ public class VehicleLoan {
 
     public enum Status {
         BARU("baru", 35),
-        BEKAS("bekas", 25);
+        BEKAS("bekas", 25),
+        NULL("null", 0);
 
         public final String label;
         public final int dpRate;
@@ -33,10 +35,10 @@ public class VehicleLoan {
     }
 
     @JsonProperty("vehicleType")
-    private Type type = null;
+    private Type type = Type.NULL;
 
     @JsonProperty("vehicleCondition")
-    private Status status = null;
+    private Status status = Status.NULL;
 
     @JsonProperty("vehicleYear")
     private int year = -1;
@@ -61,20 +63,17 @@ public class VehicleLoan {
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-
-        builder.append("Type    : ").append(type.label)
-                .append("\nStatus  : ").append(status.label)
-                .append("\nYear    : ").append(year)
-                .append("\nAmount  : ").append(loanAmount)
-                .append("\nTenor   : ").append(tenor)
-                .append("\nDp      : ").append(dp);
-
-        return builder.toString();
+        return "Type    : " + type.label +
+                "\nStatus  : " + status.label +
+                "\nYear    : " + year +
+                "\nAmount  : " + loanAmount +
+                "\nTenor   : " + tenor +
+                "\nDp      : " + dp;
     }
 
-    public boolean isValid(){
+    public boolean isValid() {
         if (type == null || status == null) return false;
+        if (type == Type.NULL || status == Status.NULL) return false;
         if (year < 999 || year > 9999) return false;
         if (status == Status.BARU && year < Year.now().getValue() - 1) return false;
         if (loanAmount > Constants.MAX_LOAN_AMOUNT) return false;

@@ -13,7 +13,13 @@ public class CalculateView extends ProcessView {
         showSubtitle("Current data");
         ControllerResponse inquiryResponse = controller.execute(Commands.INQUIRY);
         System.out.println(inquiryResponse.getOutput());
+
         ControllerResponse calculateResponse = controller.execute(Commands.CALCULATE);
+        if (calculateResponse.getStatusCode() != ControllerResponse.StatusCode.SUCCESS) {
+            showResponseError(calculateResponse);
+        } else {
+            System.out.println(calculateResponse.getOutput());
+        }
     }
 
     @Override
