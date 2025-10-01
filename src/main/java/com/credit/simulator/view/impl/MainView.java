@@ -1,17 +1,21 @@
-package org.loan.vehicle.view.impl;
+package com.credit.simulator.view.impl;
 
-import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.controller.impl.InputDataController;
-import org.loan.vehicle.exception.ExceptionDict;
-import org.loan.vehicle.model.ControllerResponse;
-import org.loan.vehicle.util.Commands;
-import org.loan.vehicle.view.InputView;
+import com.credit.simulator.controller.IController;
+import com.credit.simulator.controller.impl.InputDataController;
+import com.credit.simulator.exception.ExceptionDict;
+import com.credit.simulator.model.ControllerResponse;
+import com.credit.simulator.util.Commands;
+import com.credit.simulator.view.InputView;
 
 import java.util.Scanner;
 
 public class MainView extends InputView {
     public MainView(Scanner scanner) {
         super(scanner);
+    }
+
+    public MainView(Scanner inputScanner, Scanner fileScanner) {
+        super(inputScanner,fileScanner);
     }
 
     @Override

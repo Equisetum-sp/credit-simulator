@@ -1,4 +1,4 @@
-package org.loan.vehicle.view;
+package com.credit.simulator.view;
 
 public abstract class ProcessView extends BaseView {
     protected void showSubtitle(String subtitle){

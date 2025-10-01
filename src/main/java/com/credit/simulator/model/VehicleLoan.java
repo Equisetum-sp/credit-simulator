@@ -1,7 +1,7 @@
-package org.loan.vehicle.model;
+package com.credit.simulator.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.loan.vehicle.util.Constants;
+import com.credit.simulator.util.Constants;
 
 import java.time.Year;
 

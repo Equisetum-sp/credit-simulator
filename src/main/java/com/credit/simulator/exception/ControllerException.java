@@ -1,4 +1,4 @@
-package org.loan.vehicle.exception;
+package com.credit.simulator.exception;
 
 public class ControllerException extends BaseException {
     public ControllerException(String code, String message) {

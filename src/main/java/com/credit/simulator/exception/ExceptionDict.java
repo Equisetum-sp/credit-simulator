@@ -1,4 +1,4 @@
-package org.loan.vehicle.exception;
+package com.credit.simulator.exception;
 
 public enum ExceptionDict {
     USER_INTERRUPT(new ProcessException("130", "Program interrupted by user")),

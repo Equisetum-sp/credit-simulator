@@ -1,9 +1,9 @@
-package org.loan.vehicle.view;
+package com.credit.simulator.view;
 
-import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.exception.BaseException;
-import org.loan.vehicle.exception.ExceptionDict;
-import org.loan.vehicle.model.ControllerResponse;
+import com.credit.simulator.controller.IController;
+import com.credit.simulator.exception.BaseException;
+import com.credit.simulator.exception.ExceptionDict;
+import com.credit.simulator.model.ControllerResponse;
 
 public abstract class BaseView {
     protected static final String DEFAULT_TITLE = "Credit Simulator";

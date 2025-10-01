@@ -1,4 +1,4 @@
-package org.loan.vehicle.util;
+package com.credit.simulator.util;
 
 public class Commands {
     public static final String SHOW = "show";

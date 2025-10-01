@@ -1,11 +1,11 @@
-package org.loan.vehicle.view.impl;
+package com.credit.simulator.view.impl;
 
-import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.model.VehicleLoan;
-import org.loan.vehicle.util.Commands;
-import org.loan.vehicle.util.Constants;
-import org.loan.vehicle.view.ProcessView;
-import org.loan.vehicle.view.BaseView;
+import com.credit.simulator.controller.IController;
+import com.credit.simulator.model.VehicleLoan;
+import com.credit.simulator.util.Commands;
+import com.credit.simulator.util.Constants;
+import com.credit.simulator.view.ProcessView;
+import com.credit.simulator.view.BaseView;
 
 import static java.lang.String.format;
 

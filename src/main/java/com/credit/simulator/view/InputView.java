@@ -1,13 +1,19 @@
-package org.loan.vehicle.view;
+package com.credit.simulator.view;
 
 import java.util.Scanner;
 
 public abstract class InputView extends BaseView {
     private final Scanner scanner;
+    private Scanner fileScanner = null;
 
     protected InputView(Scanner scanner) {
         super();
         this.scanner = scanner;
+    }
+
+    protected InputView(Scanner inputScanner, Scanner fileScanner) {
+        this(inputScanner);
+        this.fileScanner = fileScanner;
     }
 
     protected void showTitle(String title) {
@@ -16,7 +22,16 @@ public abstract class InputView extends BaseView {
 
     protected String inputCommand() {
         System.out.print("Input command: ");
-        String str = scanner.nextLine();
+
+        String str = "";
+        if (fileScanner != null && fileScanner.hasNextLine()){
+            str = fileScanner.nextLine();
+            System.out.println();
+        }
+        else {
+            str = scanner.nextLine();
+        }
+
         return str != null ? str : "";
     }
 

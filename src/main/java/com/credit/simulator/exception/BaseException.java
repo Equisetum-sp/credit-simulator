@@ -1,4 +1,4 @@
-package org.loan.vehicle.exception;
+package com.credit.simulator.exception;
 
 public abstract class BaseException extends Exception{
     private final String code;

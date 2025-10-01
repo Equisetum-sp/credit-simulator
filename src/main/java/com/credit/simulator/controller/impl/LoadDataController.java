@@ -1,13 +1,13 @@
-package org.loan.vehicle.controller.impl;
+package com.credit.simulator.controller.impl;
 
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
-import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.exception.ExceptionDict;
-import org.loan.vehicle.model.ControllerResponse;
-import org.loan.vehicle.model.VehicleLoan;
-import org.loan.vehicle.util.Commands;
+import com.credit.simulator.controller.IController;
+import com.credit.simulator.exception.ExceptionDict;
+import com.credit.simulator.model.ControllerResponse;
+import com.credit.simulator.model.VehicleLoan;
+import com.credit.simulator.util.Commands;
 
 import java.net.HttpURLConnection;
 import java.net.URI;
@@ -56,8 +56,9 @@ public class LoadDataController implements IController {
 
         try {
             System.out.println("Start send GET request to " + TARGET_URI);
+            long startTime = System.currentTimeMillis();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            System.out.printf("Receive response (%d): %s%n", response.statusCode(), response.body());
+            System.out.printf("Receive response (%d): < %s > in %d millis%n", response.statusCode(), response.body(), System.currentTimeMillis() - startTime);
 
             if (response.statusCode() == HttpURLConnection.HTTP_CLIENT_TIMEOUT){
                 throw new HttpTimeoutException(format("HTTP Client timeout (%s)", HttpURLConnection.HTTP_CLIENT_TIMEOUT));

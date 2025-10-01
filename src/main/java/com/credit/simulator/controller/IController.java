@@ -1,8 +1,8 @@
-package org.loan.vehicle.controller;
+package com.credit.simulator.controller;
 
-import org.loan.vehicle.exception.ExceptionDict;
-import org.loan.vehicle.model.ControllerResponse;
-import org.loan.vehicle.model.VehicleLoan;
+import com.credit.simulator.exception.ExceptionDict;
+import com.credit.simulator.model.ControllerResponse;
+import com.credit.simulator.model.VehicleLoan;
 
 import static java.lang.String.format;
 

@@ -1,11 +1,11 @@
-package org.loan.vehicle.controller.impl;
+package com.credit.simulator.controller.impl;
 
-import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.exception.ExceptionDict;
-import org.loan.vehicle.model.ControllerResponse;
-import org.loan.vehicle.model.VehicleLoan;
-import org.loan.vehicle.util.Commands;
-import org.loan.vehicle.util.Constants;
+import com.credit.simulator.controller.IController;
+import com.credit.simulator.exception.ExceptionDict;
+import com.credit.simulator.model.ControllerResponse;
+import com.credit.simulator.model.VehicleLoan;
+import com.credit.simulator.util.Commands;
+import com.credit.simulator.util.Constants;
 
 import java.time.Year;
 

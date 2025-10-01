@@ -1,7 +1,7 @@
-package org.loan.vehicle.model;
+package com.credit.simulator.model;
 
-import org.loan.vehicle.exception.BaseException;
-import org.loan.vehicle.exception.ExceptionDict;
+import com.credit.simulator.exception.BaseException;
+import com.credit.simulator.exception.ExceptionDict;
 
 public class ControllerResponse {
     public enum StatusCode {

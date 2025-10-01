@@ -1,4 +1,4 @@
-package org.loan.vehicle.exception;
+package com.credit.simulator.exception;
 
 public class ProcessException extends BaseException {
     public ProcessException(String code, String message) {

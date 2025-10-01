@@ -1,9 +1,9 @@
-package org.loan.vehicle.controller.impl;
+package com.credit.simulator.controller.impl;
 
-import org.loan.vehicle.controller.IController;
-import org.loan.vehicle.exception.ExceptionDict;
-import org.loan.vehicle.model.ControllerResponse;
-import org.loan.vehicle.util.Commands;
+import com.credit.simulator.controller.IController;
+import com.credit.simulator.exception.ExceptionDict;
+import com.credit.simulator.model.ControllerResponse;
+import com.credit.simulator.util.Commands;
 
 import static java.lang.String.format;
 
@@ -44,6 +44,7 @@ public class CalculateDataController implements IController {
         }
 
         StringBuilder result = new StringBuilder();
+        StringBuilder summary = new StringBuilder();
 
         result.append(format("==================================%n"));
         result.append(format("---     CALCULATION RESULT     ---%n"));
@@ -75,6 +76,7 @@ public class CalculateDataController implements IController {
             result.append(format("Yearly installment[%d]  : %.2f%n", year, yearlyInstallment));
             result.append('\n');
 
+            summary.append(format("Tahun %d     : %.2f/bulan, Suku Bunga: %.1f%%%n", year, monthlyInstallment, interest));
             totalPaidAmount += yearlyInstallment;
 
             //post calculations, skip if last loop
@@ -86,6 +88,9 @@ public class CalculateDataController implements IController {
         }
 
         result.append(format("-------------------------------%n"));
+        result.append(summary.toString());
+        result.append('\n');
+
         result.append(format("Monthly average        : %.2f%n", totalPaidAmount / (12 * tenor)));
         result.append(format("Total installments     : %.2f%n", totalPaidAmount));
         result.append(format("Total paid amount      : %.2f%n", totalPaidAmount + sharedLoanData.getDp()));
