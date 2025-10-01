@@ -1,10 +1,13 @@
 package org.loan.vehicle.model;
 
 import org.loan.vehicle.exception.BaseException;
+import org.loan.vehicle.exception.ExceptionDict;
 
 public class ControllerResponse {
     public enum StatusCode {
         SUCCESS,
+        UNKNOWN_COMMAND,
+        TIMEOUT,
         ERROR
     }
 
@@ -19,7 +22,7 @@ public class ControllerResponse {
     }
 
     public ControllerResponse(StatusCode statusCode, String output) {
-        this(statusCode, output, null);
+        this(statusCode, output, ExceptionDict.CONTROLLER_GLOBAL_ERROR.e);
     }
 
     public StatusCode getStatusCode() {

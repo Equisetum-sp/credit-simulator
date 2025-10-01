@@ -2,36 +2,27 @@ package org.loan.vehicle.view;
 
 import org.loan.vehicle.controller.IController;
 
-import java.util.Map;
 import java.util.Scanner;
 
-public abstract class InputView implements IView {
+public abstract class InputView extends BaseView {
     private final Scanner scanner;
 
-    protected final Map<String, IController> controllerMap;
-
     protected InputView(Scanner scanner) {
+        super();
         this.scanner = scanner;
-        controllerMap = initControllerMap();
     }
-
-    protected abstract Map<String, IController> initControllerMap();
 
     protected void showTitle(String title) {
         System.out.printf("=========== %s ===========%n", title);
     }
-
-    protected void showTitle() {
-        showTitle(DEFAULT_TITLE);
-    }
-
-    protected abstract void showContent();
 
     protected String inputCommand() {
         System.out.print("Input command: ");
         String str = scanner.nextLine();
         return str != null ? str : "";
     }
+
+    protected abstract void showContent();
 
     protected abstract void processInput(String input) throws Exception;
 
@@ -45,7 +36,7 @@ public abstract class InputView implements IView {
             System.out.println("\f");
             showTitle(title);
             showContent();
-            IView.showSeparator();
+            BaseView.showSeparator();
             processInput(inputCommand());
         }
     }

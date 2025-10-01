@@ -1,6 +1,9 @@
 package org.loan.vehicle.model;
 
-import static java.lang.String.format;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import org.loan.vehicle.util.Constants;
+
+import java.time.Year;
 
 public class VehicleLoan {
     public enum Type {
@@ -29,12 +32,55 @@ public class VehicleLoan {
         }
     }
 
+    @JsonProperty("vehicleType")
     private Type type = null;
+
+    @JsonProperty("vehicleCondition")
     private Status status = null;
+
+    @JsonProperty("vehicleYear")
     private int year = -1;
+
+    @JsonProperty("totalLoanAmount")
     private long loanAmount = -1;
+
+    @JsonProperty("loanTenure")
     private int tenor = -1;
+
+    @JsonProperty("downPayment")
     private long dp = -1;
+
+    public void paste(VehicleLoan loan) {
+        type = loan.getType();
+        status = loan.getStatus();
+        year = loan.getYear();
+        loanAmount = loan.getLoanAmount();
+        tenor = loan.getTenor();
+        dp = loan.getDp();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("Type    : ").append(type.label)
+                .append("\nStatus  : ").append(status.label)
+                .append("\nYear    : ").append(year)
+                .append("\nAmount  : ").append(loanAmount)
+                .append("\nTenor   : ").append(tenor)
+                .append("\nDp      : ").append(dp);
+
+        return builder.toString();
+    }
+
+    public boolean isValid(){
+        if (type == null || status == null) return false;
+        if (year < 999 || year > 9999) return false;
+        if (status == Status.BARU && year < Year.now().getValue() - 1) return false;
+        if (loanAmount > Constants.MAX_LOAN_AMOUNT) return false;
+        if (tenor < 1 || tenor > 6) return false;
+        return dp <= loanAmount && dp >= (status.dpRate * loanAmount / 100);
+    }
 
     public Type getType() {
         return type;

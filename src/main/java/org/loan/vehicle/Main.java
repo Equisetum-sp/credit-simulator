@@ -2,14 +2,14 @@ package org.loan.vehicle;
 
 import org.loan.vehicle.exception.ExceptionDict;
 import org.loan.vehicle.exception.ProcessException;
-import org.loan.vehicle.view.IView;
+import org.loan.vehicle.view.BaseView;
 import org.loan.vehicle.view.impl.MainView;
 
 import java.util.Scanner;
 
 public class Main {
     private static void start(Scanner scanner) throws Exception{
-        final IView INIT_VIEW = new MainView(scanner);
+        final BaseView INIT_VIEW = new MainView(scanner);
 
         INIT_VIEW.show();
     }

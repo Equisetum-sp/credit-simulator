@@ -5,6 +5,7 @@ public class Commands {
     public static final String EXIT = "exit";
 
     public static final String LOAD = "load";
+    public static final String INQUIRY = "inquiry";
     public static final String CALCULATE = "calculate";
     public static final String TYPE = "jenis";
     public static final String STATUS = "kondisi";

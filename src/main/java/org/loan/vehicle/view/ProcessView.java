@@ -1,14 +1,14 @@
 package org.loan.vehicle.view;
 
-public abstract class DataView implements IView{
+public abstract class ProcessView extends BaseView {
     protected void showSubtitle(String subtitle){
         System.out.printf("------ %s %n", subtitle);
     }
 
     @Override
     public void show() throws Exception {
-        showData();
+        showProcess();
     }
 
-    protected abstract void showData() throws Exception;
+    protected abstract void showProcess() throws Exception;
 }

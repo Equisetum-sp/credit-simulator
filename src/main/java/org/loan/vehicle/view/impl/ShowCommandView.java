@@ -1,17 +1,19 @@
 package org.loan.vehicle.view.impl;
 
+import org.loan.vehicle.controller.IController;
 import org.loan.vehicle.model.VehicleLoan;
 import org.loan.vehicle.util.Commands;
-import org.loan.vehicle.view.DataView;
-import org.loan.vehicle.view.IView;
+import org.loan.vehicle.util.Constants;
+import org.loan.vehicle.view.ProcessView;
+import org.loan.vehicle.view.BaseView;
 
 import static java.lang.String.format;
 
-public class ShowCommandView extends DataView {
+public class ShowCommandView extends ProcessView {
     @Override
-    protected void showData() {
+    protected void showProcess() {
         System.out.println("\f");
-        IView.showSeparator();
+        BaseView.showSeparator();
 
         System.out.println();
         showSubtitle("System Commands");
@@ -21,7 +23,7 @@ public class ShowCommandView extends DataView {
         System.out.println();
 
         showSubtitle("Data Commands");
-        System.out.printf(commandFormat, Commands.LOAD, "Load existing data from API");
+        System.out.printf(commandFormat, Commands.LOAD, format("Load existing data from API. Upon success, automatically execute '%s' command", Commands.CALCULATE));
         System.out.printf(commandFormat, Commands.CALCULATE, "Show current loan data and calculation result");
         System.out.println();
 
@@ -30,11 +32,16 @@ public class ShowCommandView extends DataView {
         System.out.printf(manualFormat, Commands.TYPE, format("<'%s' | '%s'>", VehicleLoan.Type.MOBIL.label, VehicleLoan.Type.MOTOR.label), "Set or modify vehicle type");
         System.out.printf(manualFormat, Commands.STATUS, format("<'%s' | '%s'>", VehicleLoan.Status.BARU.label, VehicleLoan.Status.BEKAS.label), "Set or modify vehicle status");
         System.out.printf(manualFormat, Commands.YEAR, "<year>", "Set or modify vehicle year (require 'kondisi' to be set first)");
-        System.out.printf(manualFormat, Commands.AMOUNT, "<loan_amount>", "Set or modify loan amount. Must not exceed 1000000000");
+        System.out.printf(manualFormat, Commands.AMOUNT, "<loan_amount>", "Set or modify loan amount. Must not exceed " + Constants.MAX_LOAN_AMOUNT);
         System.out.printf(manualFormat, Commands.TENOR, "<tenor>", "Set or modify loan tenor, Must be between 1-6 years");
         System.out.printf(manualFormat, Commands.DP, "<dp_amount>", "Set or modify loan dp");
         System.out.println();
-        IView.showSeparator();
+        BaseView.showSeparator();
         System.out.println();
+    }
+
+    @Override
+    public IController initController() {
+        return null;
     }
 }
