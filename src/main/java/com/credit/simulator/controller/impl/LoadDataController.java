@@ -1,5 +1,6 @@
 package com.credit.simulator.controller.impl;
 
+import com.credit.simulator.util.Constants;
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
@@ -21,7 +22,7 @@ import static java.lang.String.format;
 
 public class LoadDataController implements IController {
     private static IController INSTANCE = null;
-    private static String TARGET_URI = "https://mocki.io/v1/e67126ab-5e04-4d62-98be-1a48f12e6b7f";
+    private static String TARGET_URI = Constants.TARGET_URI;
 
     private LoadDataController() {}
 

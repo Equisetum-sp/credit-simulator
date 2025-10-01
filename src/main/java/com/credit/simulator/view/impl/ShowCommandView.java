@@ -22,12 +22,12 @@ public class ShowCommandView extends ProcessView {
         System.out.printf(commandFormat, Commands.EXIT, "Exit and end program");
         System.out.println();
 
-        showSubtitle("Data Commands");
-        System.out.printf(commandFormat, Commands.LOAD, format("Load existing data from API. Upon success, automatically execute '%s' command", Commands.CALCULATE));
+        showSubtitle("Data Processing Commands");
+        System.out.printf(commandFormat, Commands.LOAD, format("Load existing data from %s. Upon success, automatically execute '%s' command", Constants.TARGET_URI, Commands.CALCULATE));
         System.out.printf(commandFormat, Commands.CALCULATE, "Show current loan data and calculation result");
         System.out.println();
 
-        showSubtitle("Manual Input Commands");
+        showSubtitle("Manual Data Input Commands");
         String manualFormat = "%s %s\t\t%s%n";
         System.out.printf(manualFormat, Commands.TYPE, format("<'%s' | '%s'>", VehicleLoan.Type.MOBIL.label, VehicleLoan.Type.MOTOR.label), "Set or modify vehicle type");
         System.out.printf(manualFormat, Commands.STATUS, format("<'%s' | '%s'>", VehicleLoan.Status.BARU.label, VehicleLoan.Status.BEKAS.label), "Set or modify vehicle status");
