@@ -26,7 +26,7 @@ public abstract class InputView extends BaseView {
         String str = "";
         if (fileScanner != null && fileScanner.hasNextLine()){
             str = fileScanner.nextLine();
-            System.out.println(str);
+            System.out.println();
         }
         else {
             str = scanner.nextLine();

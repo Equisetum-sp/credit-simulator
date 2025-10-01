@@ -53,6 +53,6 @@ public class Main {
 
         inputScanner.close();
         if (fileScanner != null) fileScanner.close();
-        System.out.printf("Program terminated with code (%s) after running for %d ms%n", returnCode, System.currentTimeMillis() - startTime);
+        System.out.printf("Program terminated with code (%s) after running for %d ms", returnCode, System.currentTimeMillis() - startTime);
     }
 }
