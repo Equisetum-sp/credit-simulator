@@ -1,0 +1,7 @@
+jenis mobil
+kondisi bekas
+tahun 2000
+nominal 100000000
+tenor 3
+dp 25000000
+calculate
