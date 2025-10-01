@@ -45,29 +45,15 @@ public class InputDataController implements IController {
     }
 
     private ControllerResponse pathMapping(String path, String inputVal) throws IllegalStateException{
-        switch(path){
-            case Commands.TYPE:{
-                return inputVehicleType(inputVal);
-            }
-            case Commands.STATUS:{
-                return inputVehicleStatus(inputVal);
-            }
-            case Commands.YEAR: {
-                return inputVehicleYear(inputVal);
-            }
-            case Commands.AMOUNT: {
-                return inputVehicleLoanAmount(inputVal);
-            }
-            case Commands.TENOR: {
-                return inputVehicleTenor(inputVal);
-            }
-            case Commands.DP: {
-                return inputVehicleLoanDp(inputVal);
-            }
-            default:{
-                throw new IllegalStateException("Path mapping failed");
-            }
-        }
+        return switch (path) {
+            case Commands.TYPE -> inputVehicleType(inputVal);
+            case Commands.STATUS -> inputVehicleStatus(inputVal);
+            case Commands.YEAR -> inputVehicleYear(inputVal);
+            case Commands.AMOUNT -> inputVehicleLoanAmount(inputVal);
+            case Commands.TENOR -> inputVehicleTenor(inputVal);
+            case Commands.DP -> inputVehicleLoanDp(inputVal);
+            default -> throw new IllegalStateException("Path mapping failed");
+        };
     }
 
     public ControllerResponse inputVehicleType(String inputVal){

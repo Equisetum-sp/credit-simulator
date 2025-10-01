@@ -22,6 +22,6 @@ public class LoadDataController implements IController {
 
     @Override
     public ControllerResponse execute(String input) {
-        return null;
+        return loadData();
     }
 }

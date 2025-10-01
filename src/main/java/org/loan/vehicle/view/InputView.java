@@ -4,7 +4,6 @@ import org.loan.vehicle.controller.IController;
 
 import java.util.Map;
 import java.util.Scanner;
-import java.util.function.Function;
 
 public abstract class InputView implements IView {
     private final Scanner scanner;
@@ -18,17 +17,17 @@ public abstract class InputView implements IView {
 
     protected abstract Map<String, IController> initControllerMap();
 
-    protected void showTitle(String title){
+    protected void showTitle(String title) {
         System.out.printf("=========== %s ===========%n", title);
     }
 
-    protected void showTitle(){
+    protected void showTitle() {
         showTitle(DEFAULT_TITLE);
     }
 
     protected abstract void showContent();
 
-    protected String inputCommand(){
+    protected String inputCommand() {
         System.out.print("Input command: ");
         String str = scanner.nextLine();
         return str != null ? str : "";
@@ -42,7 +41,7 @@ public abstract class InputView implements IView {
     }
 
     public void show(String title) throws Exception {
-        while (true){ //loop terminated through throwable from 'exit' command
+        while (true) { //loop terminated through throwable from 'exit' command
             System.out.println("\f");
             showTitle(title);
             showContent();
