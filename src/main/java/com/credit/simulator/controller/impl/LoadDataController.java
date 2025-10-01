@@ -22,7 +22,7 @@ import static java.lang.String.format;
 
 public class LoadDataController implements IController {
     private static IController INSTANCE = null;
-    private static String TARGET_URI = Constants.TARGET_URI;
+    private static final String TARGET_URI = Constants.TARGET_URI;
 
     private LoadDataController() {}
 
